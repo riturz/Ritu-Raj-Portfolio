@@ -1,13 +1,11 @@
-/* =========================================================
-   FOOTER (SENIOR SOFTWARE ENGINEER — MINIMAL OBSIDIAN)
-   SURFACE: DEEP OBSIDIAN CANVAS (#0C0D11)
-========================================================= */
-
 .footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--media-tint);
   padding: 3.5rem 0 2rem;
-  background: var(--bg-footer);
-  color: #F8FAFC;
+  --border: var(--media-border);
+  --text-secondary: var(--sage);
+  --accent: var(--mint);
+  background: var(--media);
+  color: var(--media-text);
   position: relative;
 }
 
@@ -26,62 +24,63 @@
 
 .footer-brand {
   font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: #F8FAFC;
+  font-size: var(--card-title);
+  font-weight: 600;
+  color: var(--media-text);
   letter-spacing: -0.02em;
 }
 
 .footer-role {
   font-family: var(--mono);
   font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--brand-yellow);
+  font-weight: 500;
+  color: var(--media-accent);
   margin-top: -0.3rem;
 }
 
 .footer-desc {
-  font-size: 0.92rem;
-  color: #94A3B8;
-  line-height: 1.65;
+  font-size: 1rem;
+  color: var(--media-muted);
+  line-height: 1.7;
   max-width: 380px;
 }
 
 .footer-heading {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #CBD5E1;
-  font-weight: 700;
+  color: var(--media-secondary);
+  font-weight: 500;
   margin-bottom: 0.2rem;
 }
 
 .footer-links {
   list-style: none;
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  flex-flow: row wrap;
+  column-gap: 1.2rem;
 }
 
 .footer-links a {
   font-size: 0.9rem;
   font-weight: 550;
-  color: #94A3B8;
+  color: var(--media-muted);
   text-decoration: none;
-  transition: color 0.2s var(--ease), transform 0.2s var(--ease);
-  display: inline-block;
+  transition: color 0.25s var(--ease), transform 0.25s var(--ease);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   cursor: pointer;
 }
 
 .footer-links a:hover {
-  color: var(--brand-yellow);
+  color: var(--media-accent);
   transform: translateX(3px);
 }
 
 .footer-divider {
   border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--media-tint);
   margin: 1.25rem 0;
 }
 
@@ -89,17 +88,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #64748B;
+  color: var(--media-muted);
   font-family: var(--mono);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .footer-copy {
   margin: 0;
 }
 
-@media (max-width: 768px) {
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+@media (max-width: 960px) {
   .footer {
     padding: 2.75rem 0 1.75rem;
   }
@@ -124,7 +129,7 @@
 
   .footer-bottom {
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0;
     text-align: center;
   }
 }

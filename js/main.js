@@ -1,27 +1,28 @@
-import { initReveal, initBackgroundSystem } from "./animations.js?v=4";
+import { initReveal, initBackgroundSystem } from "./animations.js?v=9";
 import { initContact } from "./contact.js";
 import { initGraduation } from "./graduation.js?v=3";
-import { initLifeVideo } from "./life-video.js";
 import { initNavigation } from "./navigation.js";
-import { initHeroMotion } from "./hero-motion.js?v=4";
+import { initHeroMotion } from "./hero-motion.js?v=5";
 
-/* NEW PROJECT FLOATING BUBBLE */
-import { initFloatingProject } from "./floating-project.js";
+/* Project demo */
+import { initFloatingProject } from "./floating-project.js?v=7";
 
-import { applyProfile } from "./profile.js";
-import { renderProjects } from "./projects.js?v=3";
+import { applyProfile } from "./profile.js?v=8";
+import { renderProjects } from "./projects.js?v=7";
 
 import {
   renderAbout,
   renderCertifications,
   renderExperience,
   renderSkills
-} from "./skills.js";
+} from "./skills.js?v=9";
 
 
 /* =========================================================
    COMPONENTS / PARTIALS
 ========================================================= */
+
+const SHOW_LIFE_VIDEO = false;
 
 const PARTIALS = [
   ["slot-navbar", "components/navbar.html"],
@@ -32,8 +33,8 @@ const PARTIALS = [
   ["slot-skills", "components/skills.html"],
   ["slot-projects", "components/projects.html"],
   ["slot-graduation", "components/graduation.html"],
-  ["slot-life-video", "components/life-video.html"],
-  ["slot-certifications", "components/certifications.html"],
+  ...(SHOW_LIFE_VIDEO ? [["slot-life-video", "components/life-video.html"]] : []),
+  ["slot-certifications", "components/certifications.html?v=7"],
   ["slot-contact", "components/contact.html"],
   ["slot-footer", "components/footer.html"],
   ["slot-floating-project", "components/floating-project.html"]
@@ -98,29 +99,32 @@ function initTheme() {
   const btns = document.querySelectorAll(".theme-toggle");
 
   function apply(theme) {
-    const selectedTheme = theme === "dark" ? "dark" : "yellow";
+    const selectedTheme = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", selectedTheme);
-    localStorage.setItem(key, selectedTheme);
+    try { localStorage.setItem(key, selectedTheme); } catch { /* Session only */ }
     btns.forEach((btn) => {
       const isDark = selectedTheme === "dark";
-      btn.setAttribute("aria-label", isDark ? "Switch to Day Mode" : "Switch to Night Mode");
-      btn.setAttribute("title", isDark ? "Switch to Day Mode" : "Switch to Night Mode");
+      btn.setAttribute("aria-label", isDark ? "Switch to mint day theme" : "Switch to forest night theme");
+      btn.setAttribute("title", isDark ? "Switch to mint day theme" : "Switch to forest night theme");
     });
   }
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const themeFromUrl = urlParams.get("theme");
-  if (themeFromUrl === "dark" || themeFromUrl === "yellow" || themeFromUrl === "light") {
-    apply(themeFromUrl === "dark" ? "dark" : "yellow");
-  } else {
-    apply(localStorage.getItem(key) || "yellow");
-  }
+  apply(document.documentElement.dataset.theme);
 
   btns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const currentTheme = document.documentElement.getAttribute("data-theme");
-      const nextTheme = currentTheme === "dark" ? "yellow" : "dark";
-      apply(nextTheme);
+      const nextTheme = currentTheme === "dark" ? "light" : "dark";
+      if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.startViewTransition(() => apply(nextTheme));
+      } else {
+        apply(nextTheme);
+      }
+      const url = new URL(location.href);
+      if (url.searchParams.has("theme")) {
+        url.searchParams.set("theme", nextTheme);
+        history.replaceState(history.state, "", url);
+      }
     });
   });
 }
@@ -158,6 +162,10 @@ async function boot() {
      LOAD ALL HTML COMPONENTS FIRST
   ===================================================== */
 
+  if (SHOW_LIFE_VIDEO) {
+    const styles = document.querySelector("[data-life-styles]");
+    styles.href = styles.dataset.lifeStyles;
+  }
   await loadPartials();
 
   const urlParams = new URLSearchParams(window.location.search);
@@ -216,14 +224,15 @@ async function boot() {
   );
 
 
-  runSafely(
-    "initLifeVideo",
-    () => initLifeVideo()
-  );
+  if (SHOW_LIFE_VIDEO) {
+    import("./life-video.js")
+      .then(({ initLifeVideo }) => initLifeVideo())
+      .catch(error => console.error("Life video unavailable", error));
+  }
 
 
   /* =====================================================
-     NEW FLOATING PROJECT BUBBLE
+     PROJECT DEMO
   ===================================================== */
 
   runSafely(
@@ -308,15 +317,13 @@ async function boot() {
     try {
 
       const target =
-        document.querySelector(
-          window.location.hash
-        );
+        document.getElementById(window.location.hash.slice(1).split("?")[0]);
 
 
       if (target) {
 
         target.scrollIntoView({
-          behavior: "smooth",
+          behavior: "auto",
           block: "start"
         });
 

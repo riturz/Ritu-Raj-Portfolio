@@ -1,10 +1,6 @@
-/* =========================================================
-   CAPABILITIES / WHAT I BUILD (PREMIUM YELLOW THEME)
-========================================================= */
-
 .capabilities-section {
   position: relative;
-  background: var(--bg-capabilities);
+  background: color-mix(in srgb, var(--bg-alt) 76%, transparent);
   border-bottom: 1px solid var(--border);
 }
 
@@ -15,20 +11,8 @@
 }
 
 .wib-card {
-  padding: 2.25rem;
   display: flex;
   flex-direction: column;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
-}
-
-.wib-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-elevated);
 }
 
 .wib-card-top {
@@ -42,30 +26,19 @@
   width: 48px;
   height: 48px;
   border-radius: var(--radius-xs);
-  background: rgba(17, 17, 20, 0.08);
+  background: var(--tint);
   border: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text);
-  transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+  color: var(--accent-hover);
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease);
 }
 
 .wib-card:hover .wib-icon-wrap {
   background: var(--accent);
   color: var(--text-inverse);
   transform: scale(1.05);
-}
-
-[data-theme="dark"] .wib-icon-wrap {
-  background: rgba(244, 196, 48, 0.12);
-  border-color: rgba(244, 196, 48, 0.25);
-  color: #F4C430;
-}
-
-[data-theme="dark"] .wib-card:hover .wib-icon-wrap {
-  background: #F4C430;
-  color: #111114;
 }
 
 .wib-card-body {
@@ -75,16 +48,16 @@
 
 .wib-title {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: var(--card-title);
+  font-weight: 600;
   letter-spacing: -0.025em;
-  color: var(--text);
+  color: var(--text-primary);
   margin-bottom: 0.65rem;
 }
 
 .wib-desc {
   color: var(--text-secondary);
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.7;
   margin: 0;
 }
@@ -97,13 +70,10 @@
   border-top: 1px dashed var(--border);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 767px) {
   .wib-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
 
-  .wib-card {
-    padding: 1.75rem;
-  }
 }

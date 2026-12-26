@@ -286,7 +286,7 @@ function renderCertifications(root = document) {
 
     graduationCard.innerHTML = `
 
-      <article class="featured-graduation-card">
+      <article class="card featured-graduation-card">
 
         <div class="featured-graduation-content">
 
@@ -391,7 +391,7 @@ function renderCertifications(root = document) {
                 ? `
                   <button
                     type="button"
-                    class="view-degree-btn"
+                    class="btn btn-primary view-degree-btn"
                     data-preview-name="${
                       graduation.title || "Degree Certificate"
                     }"
@@ -516,7 +516,7 @@ function renderCertifications(root = document) {
                   ? `
                     <button
                       type="button"
-                      class="view-certificate-btn"
+                      class="btn btn-outline view-certificate-btn"
                       data-preview-name="${
                         certificate.name || "Certificate"
                       }"
@@ -576,185 +576,77 @@ function renderCertifications(root = document) {
   }
 
 
-  /* =======================================================
-     MODAL SAFETY
-  ======================================================= */
+  if (!modal || !modalContent || !modalTitle || modal.dataset.bound) return;
+  modal.dataset.bound = "true";
+  const decrease = modal.querySelector("[data-zoom-out]");
+  const increase = modal.querySelector("[data-zoom-in]");
+  const original = modal.querySelector("[data-original]");
+  const level = modal.querySelector("output");
+  let opener;
+  let previousOverflow;
+  let zoom = 1;
 
-  if (
-
-    !modal ||
-    !modalContent
-
-  ) {
-
-    return;
-
+  function setZoom(next) {
+    const ratio = next / zoom;
+    const { scrollLeft, scrollTop, clientWidth, clientHeight } = modalContent;
+    zoom = next;
+    modalContent.style.setProperty("--image-size", zoom * 100 + "%");
+    level.value = zoom * 100 + "%";
+    decrease.disabled = zoom <= 1;
+    increase.disabled = zoom >= 4;
+    modalContent.scrollLeft = (scrollLeft + clientWidth / 2) * ratio - clientWidth / 2;
+    modalContent.scrollTop = (scrollTop + clientHeight / 2) * ratio - clientHeight / 2;
   }
 
+  decrease.addEventListener("click", () => setZoom(zoom - .5));
+  increase.addEventListener("click", () => setZoom(zoom + .5));
 
-  /* =======================================================
-     OPEN PREVIEW
-  ======================================================= */
-
-  function openPreview(name, image) {
-
-    if (!image) return;
-
-
-    if (modalTitle) {
-
-      modalTitle.textContent =
-        name || "Certificate Preview";
-
-    }
-
-
-    modalContent.innerHTML = `
-      <img
-        src="${image}"
-        alt="${name || "Certificate"}"
-      >
-    `;
-
-
-    modal.classList.add("is-open");
-
-    modal.setAttribute(
-      "aria-hidden",
-      "false"
-    );
-
-
-    document.body.style.overflow =
-      "hidden";
-
-  }
-
-
-  /* =======================================================
-     CLOSE PREVIEW
-  ======================================================= */
-
-  function closePreview() {
-
-    modal.classList.remove("is-open");
-
-    modal.setAttribute(
-      "aria-hidden",
-      "true"
-    );
-
-
-    document.body.style.overflow =
-      "";
-
-
-    setTimeout(() => {
-
-      if (
-        !modal.classList.contains("is-open")
-      ) {
-
-        modalContent.innerHTML = "";
-
-      }
-
-    }, 250);
-
-  }
-
-
-  /* =======================================================
-     CLICK HANDLER
-     DEGREE + ALL CERTIFICATES
-  ======================================================= */
-
-  const previewButtons =
-    root.querySelectorAll(
-      "[data-preview-image]"
-    );
-
-
-  previewButtons.forEach((button) => {
-
-    button.addEventListener(
-      "click",
-      () => {
-
-        const name =
-          button.dataset.previewName;
-
-        const image =
-          button.dataset.previewImage;
-
-
-        openPreview(
-          name,
-          image
-        );
-
-      }
-    );
-
+  root.getElementById("certifications").addEventListener("click", event => {
+    const button = event.target.closest("[data-preview-image]");
+    if (!button || modal.open) return;
+    const { previewName, previewImage } = button.dataset;
+    opener = button;
+    previousOverflow ??= document.body.style.overflow;
+    modalTitle.textContent = previewName;
+    original.href = previewImage;
+    const image = new Image();
+    image.alt = previewName;
+    const status = document.createElement("span");
+    status.setAttribute("role", "status");
+    status.textContent = "Loading image...";
+    modalContent.style.removeProperty("--document-ratio");
+    image.onload = () => {
+      if (!modalContent.contains(image)) return;
+      modalContent.style.setProperty("--document-ratio", image.naturalWidth / image.naturalHeight);
+      status.remove();
+    };
+    image.onerror = () => {
+      if (!modalContent.contains(image)) return;
+      image.remove();
+      status.textContent = "Image unavailable. Try Open Original.";
+      decrease.disabled = increase.disabled = true;
+    };
+    modalContent.replaceChildren(status, image);
+    image.src = previewImage;
+    modal.showModal();
+    document.body.style.overflow = "hidden";
+    zoom = 1;
+    setZoom(1);
+    modalContent.scrollTo(0, 0);
   });
 
-
-  /* =======================================================
-     CLOSE BUTTON / BACKDROP
-  ======================================================= */
-
-  const closeButtons =
-    root.querySelectorAll(
-      "[data-certificate-close]"
-    );
-
-
-  closeButtons.forEach((button) => {
-
-    button.addEventListener(
-      "click",
-      closePreview
-    );
-
+  modal.querySelector("[data-certificate-close]").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", event => {
+    if (event.target === modal) modal.close();
   });
-
-
-  /* =======================================================
-     ESCAPE KEY
-  ======================================================= */
-
-  document.addEventListener(
-    "keydown",
-    (event) => {
-
-      if (
-
-        event.key === "Escape" &&
-        modal.classList.contains("is-open")
-
-      ) {
-
-        closePreview();
-
-      }
-
-    }
-  );
-
+  modal.addEventListener("close", () => {
+    // A queued close event can arrive after another document was opened.
+    if (modal.open) return;
+    document.body.style.overflow = previousOverflow;
+    previousOverflow = undefined;
+    modalContent.replaceChildren();
+    opener?.focus({ preventScroll: true });
+  });
 }
 
-
-/* =========================================================
-   EXPORT FUNCTIONS
-========================================================= */
-
-export {
-
-  renderAbout,
-
-  renderCertifications,
-
-  renderExperience,
-
-  renderSkills
-};
+export { renderAbout, renderCertifications, renderExperience, renderSkills };

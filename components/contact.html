@@ -13,10 +13,6 @@
       </p>
     </div>
 
-    <div id="contact-sent" class="contact-sent" role="status">
-      Message sent. I’ll get back to you soon.
-    </div>
-
     <div class="contact-grid">
 
       <!-- CONTACT FORM -->
@@ -24,30 +20,9 @@
 
         <h3>Send a message</h3>
 
-        <input
-          type="hidden"
-          name="_subject"
-          value="Portfolio - New message"
-        >
-
-        <input
-          type="hidden"
-          name="_captcha"
-          value="false"
-        >
-
-        <input
-          type="hidden"
-          name="_template"
-          value="table"
-        >
-
-        <input
-          type="hidden"
-          name="_next"
-          id="formsubmit-next"
-          value=""
-        >
+        <input type="text" name="_honey" class="contact-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
 
         <div class="form-row">
           <label for="name">
@@ -56,6 +31,7 @@
 
           <input
             id="name"
+            maxlength="100"
             name="name"
             type="text"
             autocomplete="name"
@@ -70,6 +46,7 @@
 
           <input
             id="email"
+            maxlength="254"
             name="email"
             type="email"
             autocomplete="email"
@@ -84,6 +61,7 @@
 
           <input
             id="subject"
+            maxlength="150"
             name="subject"
             type="text"
             required
@@ -97,6 +75,7 @@
 
           <textarea
             id="message"
+            maxlength="5000"
             name="message"
             rows="5"
             required
@@ -104,11 +83,13 @@
         </div>
 
         <button
-          type="submit"
+          type="submit" disabled
           class="btn btn-primary"
         >
-          Send Message
+          <span>Send a message</span>
         </button>
+        <p class="form-notice" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="form-notice" role="alert" aria-atomic="true"></p>
 
       </form>
 

@@ -1,47 +1,79 @@
 import { profile } from "../data/profile.js";
 
 function initContact() {
-  const next = document.getElementById("formsubmit-next");
-
-  if (next) {
-    const base = window.location.origin + window.location.pathname;
-    next.value = base + "#contact?sent=1";
-  }
-
-  const params = new URLSearchParams(window.location.search);
-  const hash = window.location.hash;
-
-  if (
-    (hash.includes("contact") && hash.includes("sent=1")) ||
-    params.get("sent") === "1"
-  ) {
-    const banner = document.getElementById("contact-sent");
-
-    if (banner) {
-      banner.style.display = "block";
-
-      setTimeout(() => {
-        banner.style.display = "none";
-      }, 5000);
-    }
-  }
-
   const form = document.getElementById("contact-form");
-
-  if (form && profile.formEndpoint) {
-    form.action = profile.formEndpoint;
-  }
-
-  /* Social links */
-  const instagram = document.querySelector("[data-instagram]");
-
-  if (instagram) {
-    instagram.href = "https://www.instagram.com/riturz_/";
-  }
-
+  if (form) bindContactForm(form);
   initMap();
 }
 
+function bindContactForm(form) {
+  const button = form.querySelector('[type="submit"]');
+  const label = button.querySelector("span");
+  const status = form.querySelector('[role="status"]');
+  const error = form.querySelector('[role="alert"]');
+  const fields = [...form.querySelectorAll("[required]")];
+  const failure = "Unable to send your message right now. Please try again or email me directly at ritu2903raj@gmail.com.";
+  let lastSent = 0;
+
+  form.addEventListener("input", event => {
+    event.target.setCustomValidity("");
+    status.textContent = error.textContent = "";
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    status.textContent = error.textContent = "";
+    for (const field of fields) {
+      const value = field.value.trim();
+      let problem = "";
+      if (!value) problem = "Please complete this field.";
+      else if (field.value.length > field.maxLength) problem = "Please shorten this field.";
+      else if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        problem = "Enter a valid email address.";
+      }
+      field.setCustomValidity(problem);
+    }
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    if (data.get("_honey") || Date.now() - lastSent < 10000) {
+      error.textContent = failure;
+      return;
+    }
+    data.set("_replyto", data.get("email").trim());
+    data.set("_subject", "Portfolio enquiry - " + data.get("subject").trim());
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    label.textContent = "Sending...";
+    fields.forEach(field => field.readOnly = true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(profile.formEndpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+        redirect: "error",
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error("Submission failed");
+      const result = await response.json();
+      if (result.success !== true && result.success !== "true") throw new Error("Unconfirmed");
+      lastSent = Date.now();
+      form.reset();
+      status.textContent = "Thank you for reaching out! Your message has been sent successfully. I'll get back to you soon.";
+    } catch {
+      error.textContent = failure;
+    } finally {
+      clearTimeout(timeout);
+      fields.forEach(field => field.readOnly = false);
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      label.textContent = "Send a message";
+    }
+  });
+  button.disabled = false;
+}
 
 /* =========================================
    LOCATION MAP
@@ -177,7 +209,7 @@ async function initMap() {
           place-items:center;
           width:100%;
           height:100%;
-          color:var(--muted);
+          color:var(--text-muted);
           font-size:.8rem;
         "
       >

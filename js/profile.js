@@ -1,4 +1,4 @@
-import { profile } from "../data/profile.js";
+import { profile } from "../data/profile.js?v=8";
 
 function applyProfile(root = document) {
   root.querySelectorAll("[data-field]").forEach((el) => {
@@ -29,7 +29,9 @@ function applyProfile(root = document) {
   });
 
   root.querySelectorAll("[data-resume]").forEach((el) => {
-    el.href = profile.resume;
+    el.hidden = !profile.resumeVersion;
+    if (el.hidden) return;
+    el.href = profile.resume + "?v=" + encodeURIComponent(profile.resumeVersion);
     el.setAttribute("download", profile.resumeDownload);
   });
 
@@ -44,13 +46,6 @@ function applyProfile(root = document) {
       }
     });
   });
-
-  /* Contact form endpoint */
-  const form = root.querySelector("#contact-form");
-  if (form && profile.formEndpoint) {
-    form.action = profile.formEndpoint;
-  }
 }
 
 export { applyProfile, profile };
-

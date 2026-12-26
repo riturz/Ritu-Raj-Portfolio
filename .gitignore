@@ -1,2 +1,22 @@
 Ritu Raj Port/
 scratch/
+node_modules/
+chrome-data/
+.vercel/
+.env
+.env.*
+*.local
+*.zip
+*.log
+*.pem
+*.key
+credentials*.json
+*.pfx
+*.p12
+.cache/
+dist/
+build/
+coverage/
+.DS_Store
+Thumbs.db
+.github/modernize/.runtime/

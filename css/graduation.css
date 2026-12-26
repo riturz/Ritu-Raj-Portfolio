@@ -1,10 +1,6 @@
-/* =========================================================
-   GRADUATION & MEMORIES (PREMIUM CELEBRATION BENTO)
-========================================================= */
-
 .graduation-section {
   position: relative;
-  background: var(--bg-graduation);
+  background: radial-gradient(ellipse at 20% 80%, var(--emerald-wash), transparent 62%), color-mix(in srgb, var(--bg-alt) 76%, transparent);
   border-bottom: 1px solid var(--border);
 }
 
@@ -12,7 +8,7 @@
 .grad-bento {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(220px, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -28,27 +24,29 @@
   width: 100%;
   color: inherit;
   box-shadow: var(--shadow-card);
-  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+  transition: background-color 0.25s var(--ease), transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
 .grad-item:nth-child(1) {
   grid-column: 1 / 2;
   grid-row: 1 / 3;
-  min-height: 460px;
+  min-height: 0;
 }
 
 .grad-item:nth-child(n+2) {
-  aspect-ratio: 16 / 10.5;
+  aspect-ratio: 16 / 11;
 }
 
 .grad-item:hover,
 .grad-item:focus-visible {
   transform: translateY(-4px);
-  border-color: var(--border-strong);
+  border-color: var(--border-hover);
   box-shadow: var(--shadow-elevated);
 }
 
 .grad-item img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -58,19 +56,19 @@
 
 .grad-item:hover img,
 .grad-item:focus-visible img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .grad-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.05) 30%, rgba(17, 17, 20, 0.4) 60%, rgba(17, 17, 20, 0.92) 100%);
+  background: var(--photo-shade);
   pointer-events: none;
-  transition: background 0.3s var(--ease);
+  transition: opacity .3s var(--ease);
 }
 
 .grad-item:hover .grad-overlay {
-  background: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(17, 17, 20, 0.35) 55%, rgba(17, 17, 20, 0.95) 100%);
+  opacity: .85;
 }
 
 .grad-badge-expand {
@@ -81,25 +79,25 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(17, 17, 20, 0.65);
+  background: var(--caption-bg);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #FFFFFF;
+  border: 1px solid var(--media-border);
+  color: var(--media-text);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   transform: scale(0.85);
-  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
 }
 
 .grad-item:hover .grad-badge-expand,
 .grad-item:focus-visible .grad-badge-expand {
   opacity: 1;
   transform: scale(1);
-  background: #F4C430;
-  color: #111114;
+  background: var(--accent);
+  color: var(--text-inverse);
 }
 
 .grad-content {
@@ -117,16 +115,16 @@
 .grad-pill {
   display: inline-block;
   width: fit-content;
-  background: #F4C430;
-  color: #111114;
+  background: var(--accent);
+  color: var(--text-inverse);
   font-family: var(--mono);
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 0.2rem 0.65rem;
   border-radius: 9999px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-sm);
 }
 
 .grad-caption {
@@ -134,8 +132,11 @@
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #FFFFFF;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  color: var(--media-text);
+  width: fit-content;
+  background: var(--caption-bg);
+  border-radius: var(--radius-xs);
+  padding: 0.25rem 0.5rem;
   line-height: 1.35;
 }
 
@@ -150,26 +151,10 @@
   margin-top: 2.75rem;
 }
 
-.view-all-gallery-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.95rem 2.2rem;
-  font-size: 0.98rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  border-radius: var(--radius-md);
-  box-shadow: 0 8px 24px rgba(244, 196, 48, 0.25);
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
-}
-
-.view-all-gallery-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(244, 196, 48, 0.4);
-}
+.view-all-gallery-btn { gap: .75rem; }
 
 .view-all-gallery-btn svg:last-child {
-  transition: transform 0.2s var(--ease);
+  transition: transform 0.25s var(--ease);
 }
 
 .view-all-gallery-btn:hover svg:last-child {
@@ -187,7 +172,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(10, 10, 14, 0.96);
+  background: var(--backdrop);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   padding: 1.5rem;
@@ -218,16 +203,16 @@
 
 .grad-lightbox-stage {
   position: relative;
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border: 1.5px solid var(--media-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: #000000;
+  background: var(--media);
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 300px;
   touch-action: pan-y;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+  box-shadow: var(--shadow-elevated);
 }
 
 .grad-lightbox-stage img {
@@ -248,21 +233,21 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(17, 17, 20, 0.85);
-  color: #FFFFFF;
+  border: 1px solid var(--media-border);
+  background: var(--caption-bg);
+  color: var(--media-text);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.2rem;
-  transition: transform 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
 }
 
 .grad-lightbox-close:hover {
   transform: rotate(90deg);
-  background: #F4C430;
-  color: #111114;
+  background: var(--accent);
+  color: var(--text-inverse);
 }
 
 .grad-lightbox-bar {
@@ -270,23 +255,23 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  color: #FFFFFF;
+  color: var(--media-text);
   padding: 0 0.5rem;
 }
 
 #grad-lightbox-title {
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 750;
-  color: #FFFFFF;
+  font-size: var(--card-title);
+  font-weight: 600;
+  color: var(--media-text);
   display: block;
 }
 
 .grad-counter {
   font-family: var(--mono);
   font-size: 0.82rem;
-  font-weight: 700;
-  color: #F4C430;
+  font-weight: 500;
+  color: var(--media-accent);
   margin-top: 0.2rem;
   letter-spacing: 0.04em;
 }
@@ -299,22 +284,22 @@
 .grad-icon-btn {
   width: 44px;
   height: 44px;
-  border-radius: var(--radius-xs);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--media-border);
+  background: var(--media-tint);
+  color: var(--media-text);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.35rem;
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
+  transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease);
 }
 
 .grad-icon-btn:hover {
-  border-color: #F4C430;
-  background: #F4C430;
-  color: #111114;
+  border-color: var(--media-accent);
+  background: var(--accent);
+  color: var(--text-inverse);
 }
 
 /* 50-Thumbnail Scroller */
@@ -325,7 +310,7 @@
   padding: 0.5rem 0.25rem;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #F4C430 rgba(255, 255, 255, 0.1);
+  scrollbar-color: var(--media-accent) var(--media-tint);
 }
 
 .grad-thumb {
@@ -333,13 +318,13 @@
   width: 80px;
   height: 54px;
   padding: 0;
-  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border: 1.5px solid var(--media-border);
   border-radius: var(--radius-xs);
   overflow: hidden;
-  background: #000000;
+  background: var(--media);
   cursor: pointer;
   opacity: 0.4;
-  transition: opacity 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  transition: opacity 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
 .grad-thumb img {
@@ -351,7 +336,7 @@
 .grad-thumb.is-active,
 .grad-thumb:hover {
   opacity: 1;
-  border-color: #F4C430;
+  border-color: var(--media-accent);
   transform: translateY(-2px);
 }
 
@@ -361,7 +346,7 @@
 
 @media (max-width: 960px) {
   .grad-bento {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto;
     gap: 1rem;
   }
@@ -378,7 +363,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .grad-bento {
     grid-template-columns: 1fr;
     gap: 1.15rem;
@@ -393,7 +378,7 @@
   .grad-item:nth-child(2) {
     grid-column: 1;
     min-height: unset;
-    aspect-ratio: 16 / 10.5;
+    aspect-ratio: 16 / 11;
   }
 
   .grad-item:nth-child(1) .grad-caption {

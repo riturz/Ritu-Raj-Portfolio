@@ -1,10 +1,6 @@
-/* =========================================================
-   EXPERIENCE & EDUCATION TIMELINE (PREMIUM YELLOW THEME)
-========================================================= */
-
 .experience-section {
   position: relative;
-  background: var(--bg-experience);
+  background: color-mix(in srgb, var(--bg) 76%, transparent);
   border-bottom: 1px solid var(--border);
 }
 
@@ -32,7 +28,7 @@
   top: 20px;
   bottom: 20px;
   width: 2px;
-  background: var(--border-strong);
+  background: linear-gradient(var(--accent), var(--border-hover), transparent);
 }
 
 /* Timeline Entry */
@@ -58,36 +54,16 @@
   height: 12px;
   border-radius: 50%;
   background: var(--accent);
-  border: 2.5px solid var(--bg-section-alt);
-  box-shadow: 0 0 0 2px var(--border-strong);
-  transition: transform 0.2s var(--ease);
+  border: 2.5px solid var(--bg-alt);
+  box-shadow: 0 0 0 2px var(--border-hover);
+  transition: transform 0.25s var(--ease);
 }
 
 .timeline-entry:hover .timeline-dot {
   transform: scale(1.25);
 }
 
-[data-theme="dark"] .timeline-dot {
-  background: #F4C430;
-  border-color: var(--bg-section-alt);
-  box-shadow: 0 0 0 2px rgba(244, 196, 48, 0.4);
-}
-
 /* Timeline Card */
-.timeline-card {
-  padding: 2.25rem;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
-}
-
-.timeline-card:hover {
-  transform: translateX(4px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-elevated);
-}
 
 .timeline-header {
   display: flex;
@@ -99,24 +75,25 @@
 }
 
 .timeline-header-main {
-  flex: 1;
+  flex: 1 1 16rem;
+  min-width: 0;
 }
 
 .timeline-org {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: var(--card-title);
+  font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--text);
+  color: var(--text-primary);
   margin: 0 0 0.35rem;
 }
 
 .timeline-company-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  color: var(--text);
-  transition: color 0.2s var(--ease);
+  gap: 0.5rem;
+  color: var(--text-primary);
+  transition: color 0.25s var(--ease);
 }
 
 .timeline-company-link:hover {
@@ -126,7 +103,7 @@
 .timeline-role {
   font-family: var(--font);
   font-size: 1.02rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
   margin: 0;
 }
@@ -140,34 +117,23 @@
 
 .timeline-badge {
   font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 650;
+  font-size: 0.75rem;
+  font-weight: 500;
   letter-spacing: 0.03em;
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-xs);
 }
 
 .timeline-badge--time {
-  background: rgba(17, 17, 20, 0.08);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
-}
-
-[data-theme="dark"] .timeline-badge--time {
-  background: rgba(244, 196, 48, 0.12);
-  border-color: rgba(244, 196, 48, 0.3);
-  color: #F4C430;
+  background: var(--tint);
+  border: 1px solid var(--border-hover);
+  color: var(--accent-hover);
 }
 
 .timeline-badge--loc {
-  background: rgba(17, 17, 20, 0.04);
+  background: var(--bg-alt);
   border: 1px solid var(--border);
   color: var(--text-secondary);
-}
-
-[data-theme="dark"] .timeline-badge--loc {
-  background: rgba(255, 255, 255, 0.04);
-  color: #94A3B8;
 }
 
 /* Bullet Points */
@@ -181,16 +147,12 @@
 
 .timeline-points li {
   color: var(--text-secondary);
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
 .timeline-points li::marker {
-  color: var(--text);
-}
-
-[data-theme="dark"] .timeline-points li::marker {
-  color: #F4C430;
+  color: var(--text-primary);
 }
 
 /* Tech Stack */
@@ -211,12 +173,17 @@
     left: -1.75rem;
   }
 
-  .timeline-card {
-    padding: 1.6rem;
-  }
+  .timeline-header-main { flex: auto; }
 
   .timeline-header {
     flex-direction: column;
     gap: 0.75rem;
   }
+}
+.timeline-entry.entering .timeline-dot {
+  animation: mark .65s var(--ease) var(--delay);
+}
+
+@keyframes mark {
+  50% { box-shadow: 0 0 0 8px var(--sage-wash); }
 }

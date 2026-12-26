@@ -14,11 +14,15 @@ export function initFloatingProject() {
     return;
   }
 
-  function openModal() {
+  let opener;
+
+  function openModal(trigger) {
+    opener = trigger;
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
 
+    closeButton.focus();
     if (video) {
       try {
         video.load();
@@ -38,6 +42,7 @@ export function initFloatingProject() {
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    opener?.focus({ preventScroll: true });
 
     if (video) {
       video.pause();
@@ -53,10 +58,11 @@ export function initFloatingProject() {
   const triggers = document.querySelectorAll("[data-open-project-demo]");
 
   triggers.forEach((trigger) => {
+    trigger.hidden = false;
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      openModal();
+      openModal(trigger);
     });
   });
 

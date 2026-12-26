@@ -1,397 +1,160 @@
-/* =========================================================
-   PROJECTS SECTION (LIGHT EDITORIAL ARCHITECTURAL STYLE)
-   - Warm light background (#FAF8F3 in light mode)
-   - Dark ink / obsidian typography for maximum contrast
-   - Warm yellow (#F4C430) as precise technical accent
-   - 1 Featured Project (2-column on desktop) + 4 Supporting Projects (2x2 grid)
-   - Real engineering schematics (NO fake cyberpunk HUD numbers)
-========================================================= */
-
 .projects-section {
-  position: relative;
-  background: var(--bg-projects);
-  border-bottom: 1px solid var(--border);
-  transition: background 0.3s var(--ease);
+  padding: var(--section-pad);
+  background: radial-gradient(ellipse at 84% 26%, var(--sage-wash), transparent 55%), color-mix(in srgb, var(--bg) 76%, transparent);
 }
 
-.projects-section .section-title {
-  color: var(--text);
-}
-
-.projects-section .section-title span {
-  color: var(--text);
-  border-bottom: 3px solid var(--brand-yellow);
-}
-
-.projects-section .section-lead {
-  color: var(--text-secondary);
-}
-
-.projects-section .section-kicker {
-  background: rgba(17, 17, 20, 0.05);
-  color: var(--text-secondary);
-  border-color: var(--border-subtle);
-}
-
-[data-theme="dark"] .projects-section .section-kicker {
-  background: rgba(244, 196, 48, 0.1);
-  color: var(--brand-yellow);
-  border-color: rgba(244, 196, 48, 0.25);
-}
-
-/* Master Grid Wrapper */
 .projects-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 2.25rem;
-}
-
-/* Base Project Card */
-.project-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
-}
-
-.project-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--brand-yellow);
-  box-shadow: var(--shadow-elevated);
-}
-
-/* =========================================================
-   FEATURED PROJECT (2-COLUMN ARCHITECTURAL HERO CARD)
-========================================================= */
-
-.project-card.project-card--featured {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr);
-  border: 1.5px solid var(--border-strong);
-  box-shadow: var(--shadow-elevated);
-}
-
-.project-card.project-card--featured .project-media-wrapper {
-  height: 100%;
-  min-height: 380px;
-  border-bottom: none;
-  border-right: 1.5px solid var(--border);
-}
-
-.project-card.project-card--featured .art-svg-graphic {
-  height: 210px;
-  max-width: 440px;
-  margin: auto;
-}
-
-.project-card-meta-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.85rem;
-}
-
-.featured-project-badge {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  font-weight: 750;
-  letter-spacing: 0.08em;
-  color: #B45309;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-xs);
-  background: rgba(244, 196, 48, 0.22);
-  border: 1px solid rgba(180, 83, 9, 0.28);
-}
-
-[data-theme="dark"] .featured-project-badge {
-  color: var(--brand-yellow);
-  background: rgba(244, 196, 48, 0.12);
-  border-color: rgba(244, 196, 48, 0.28);
-}
-
-/* Problem & Solution Callouts */
-.project-problem-solution {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  margin: 1.25rem 0;
-  padding: 1rem 1.15rem;
-  background: rgba(17, 17, 20, 0.035);
-  border-left: 3px solid var(--brand-yellow);
-  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
-}
-
-[data-theme="dark"] .project-problem-solution {
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.ps-item {
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.ps-label {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--text);
-  margin-right: 0.45rem;
-}
-
-[data-theme="dark"] .ps-label {
-  color: var(--brand-yellow);
-}
-
-/* =========================================================
-   REGULAR 2x2 PROJECT SUBGRID
-========================================================= */
-
-.projects-subgrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem;
+  gap: clamp(1.5rem, 2.6vw, 2rem);
 }
 
-/* Media Area */
-.project-media-wrapper {
-  position: relative;
-  width: 100%;
-  height: 180px;
-  overflow: hidden;
-  background: #F7F5EE;
-  border-bottom: 1.5px solid var(--border);
-}
-
-[data-theme="dark"] .project-media-wrapper {
-  background: #111218;
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.project-media-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Clean Engineering Schematic Container */
-.project-art-canvas {
-  position: relative;
-  width: 100%;
-  height: 100%;
+.project-card {
+  --tone: var(--text-primary);
+  --detail: var(--accent-hover);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 0.95rem 1.25rem;
   overflow: hidden;
-  background-image: radial-gradient(rgba(17, 17, 20, 0.08) 1.2px, transparent 1.2px);
-  background-size: 16px 16px;
+  padding: 0;
+  background-image: linear-gradient(135deg, var(--glass), transparent 72%);
 }
 
-[data-theme="dark"] .project-art-canvas {
-  background-image: radial-gradient(rgba(244, 196, 48, 0.12) 1.2px, transparent 1.2px);
+.project-card[data-project="fleet"] {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
 }
 
-.art-schematic-header {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
+.project-art {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  color: var(--tone);
+  background:
+    radial-gradient(color-mix(in srgb, currentColor 17%, transparent) 1px, transparent 1px) center / 19px 19px,
+    radial-gradient(ellipse at 68% 60%, color-mix(in srgb, var(--detail) 12%, transparent), transparent 64%),
+    linear-gradient(130deg, color-mix(in srgb, currentColor 14%, var(--surface)), var(--bg-alt));
 }
 
-.schematic-label {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  font-weight: 750;
-  letter-spacing: 0.08em;
-  color: #111114;
-  padding: 0.22rem 0.55rem;
-  border-radius: 4px;
-  background: rgba(244, 196, 48, 0.28);
-  border: 1px solid rgba(180, 83, 9, 0.32);
+.project-art svg {
+  width: min(90%, 370px);
+  transition: transform .3s var(--ease);
 }
 
-[data-theme="dark"] .schematic-label {
-  color: var(--brand-yellow);
-  background: rgba(244, 196, 48, 0.12);
-  border-color: rgba(244, 196, 48, 0.25);
-}
+.project-card:hover svg { transform: scale(1.03); }
+[data-project="fleet"] .project-art { order: 1; }
+[data-project="fleet"] svg { width: 94%; }
 
-.schematic-tech {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
-}
-
-.art-svg-graphic {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 125px;
-  max-width: 360px;
-  display: block;
-  margin: auto;
-}
-
-/* Card Body */
-.project-card-body {
-  padding: 1.85rem;
-  display: flex;
-  flex-direction: column;
+.project-body {
   flex: 1;
-}
-
-.project-card-header {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
-}
-
-.project-card-title {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 750;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  margin: 0;
-  line-height: 1.28;
-}
-
-.project-action-icons {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  flex-shrink: 0;
-}
-
-.project-action-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-xs);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text);
-  background: rgba(17, 17, 20, 0.05);
-  border: 1px solid var(--border);
-  transition: transform 0.18s var(--ease), color 0.18s var(--ease), background 0.18s var(--ease), border-color 0.18s var(--ease);
-}
-
-.project-action-icon:hover {
-  transform: translateY(-2px);
-  color: var(--text-inverse);
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-[data-theme="dark"] .project-action-icon {
-  color: #CBD5E1;
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-[data-theme="dark"] .project-action-icon:hover {
-  color: #111114;
-  background: var(--brand-yellow);
-  border-color: var(--brand-yellow);
-}
-
-.project-card-desc {
+  min-width: 0;
+  padding: var(--card-pad);
   color: var(--text-secondary);
-  font-size: 0.93rem;
-  line-height: 1.68;
-  margin: 0 0 1.5rem;
-  flex: 1;
+  line-height: 1.7;
 }
 
-/* Tech Badges */
-.project-card-footer {
+.project-category, .project-stack, .research-tag {
+  font: 500 .78rem/1.55 var(--mono);
+}
+
+.project-category {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  color: var(--tone);
+}
+
+.project-category span {
+  flex: none;
+  white-space: nowrap;
+  padding-right: .8rem;
+  border-right: 1px solid currentColor;
+}
+
+.project-body h3 {
+  margin: .8rem 0;
+  font: 600 var(--card-title)/1.18 var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: -.025em;
+}
+
+.project-stack {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  margin-top: 1.25rem;
+}
+
+.project-stack li, .research-tag {
+  padding: .32rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--tint);
+  transition: transform .2s, border-color .2s;
+}
+
+.project-stack li:hover {
+  transform: translateY(-2px);
+  border-color: var(--tone);
+}
+
+.research-tag {
+  display: inline-block;
+  margin-top: .9rem;
+  color: var(--detail);
+}
+
+.project-card:not([data-project="fleet"]) .project-body details {
   margin-top: auto;
-  padding-top: 1rem;
+}
+.project-card:not([data-project="fleet"]) .project-body > :has(+ details) {
+  margin-bottom: 1.25rem;
+}
+
+.project-body details {
+  width: 100%;
+  margin-top: 1.25rem;
   border-top: 1px solid var(--border);
 }
 
-.project-tech-badges {
+.project-body summary {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.project-tech-badges .badge {
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  align-items: center;
+  gap: .65rem;
+  min-height: 48px;
+  color: var(--tone);
   font-weight: 600;
-  letter-spacing: 0.02em;
-  padding: 0.25rem 0.55rem;
-  border-radius: 4px;
-  background: rgba(244, 196, 48, 0.15);
-  color: var(--text);
-  border: 1px solid rgba(180, 83, 9, 0.22);
+  transition: color .25s, transform .25s;
+  cursor: pointer;
 }
 
-[data-theme="dark"] .project-tech-badges .badge {
-  background: rgba(244, 196, 48, 0.1);
-  color: #FDE68A;
-  border-color: rgba(244, 196, 48, 0.25);
+.project-body summary:hover { color: var(--text-secondary); transform: translateY(-2px); }
+.project-body summary::-webkit-details-marker { display: none; }
+.project-body summary::after {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .25s var(--ease);
 }
+.project-body details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.project-body details ul { padding-left: 1.2rem; }
+.project-body details li::marker { color: var(--detail); }
+.project-body details p { margin-top: .75rem; }
+.project-body .btn[hidden] { display: none; }
+.project-body .btn { margin-top: .8rem; }
+.project-body .btn span { transition: transform .22s; }
+.project-body .btn:hover span { transform: translateX(4px); }
 
-/* =========================================================
-   RESPONSIVE (SINGLE-COLUMN ON MOBILE & TABLET)
-========================================================= */
-
-@media (max-width: 1024px) {
-  .project-card.project-card--featured {
-    grid-template-columns: 1fr;
-  }
-
-  .project-card.project-card--featured .project-media-wrapper {
-    height: 210px;
-    min-height: unset;
-    border-right: none;
-    border-bottom: 1.5px solid var(--border);
-  }
-
-  .project-card.project-card--featured .art-svg-graphic {
-    height: 135px;
-  }
-
-  .projects-subgrid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .project-card-body {
-    padding: 1.4rem 1.25rem;
-  }
-
-  .project-card-title {
-    font-size: 1.15rem;
-  }
-
-  .project-media-wrapper {
-    height: 160px;
-  }
-
-  .project-tech-badges {
-    gap: 0.35rem;
-  }
-
-  .project-tech-badges .badge {
-    font-size: 0.7rem;
-    padding: 0.2rem 0.5rem;
-  }
+@media (max-width: 767px) {
+  .projects-grid, .project-card[data-project="fleet"] { grid-template-columns: minmax(0, 1fr); }
+  [data-project="fleet"] .project-art { order: 0; }
+  [data-project="fleet"] svg { width: min(94%, 420px); }
 }

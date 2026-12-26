@@ -1,11 +1,6 @@
-/* =========================================================
-   ABOUT SECTION (SENIOR SOFTWARE ENGINEER — ASYMMETRIC EDITORIAL)
-   SURFACE: WARM CRISP IVORY / OFF-WHITE (#FBF9F4)
-========================================================= */
-
 .about-section {
   position: relative;
-  background: var(--bg-about);
+  background: radial-gradient(ellipse at 5% 30%, var(--sage-wash), transparent 62%), color-mix(in srgb, var(--bg) 76%, transparent);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -29,61 +24,10 @@
 
 /* Core Philosophy Card (Visually Dominant) */
 .about-bio-card {
-  padding: 2.5rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  background: var(--surface);
-  border: 1.5px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  justify-content: center;
   position: relative;
-}
-
-.about-bio-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--brand-yellow);
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-}
-
-.about-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px dashed var(--border);
-}
-
-.about-card-header .mono-label {
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--text);
-}
-
-.about-spec-badge {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #B45309;
-  background: rgba(244, 196, 48, 0.2);
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-xs);
-  border: 1px solid rgba(180, 83, 9, 0.2);
-}
-
-[data-theme="dark"] .about-spec-badge {
-  color: #F4C430;
-  background: rgba(244, 196, 48, 0.15);
-  border-color: rgba(244, 196, 48, 0.3);
 }
 
 .about-bio-text {
@@ -91,29 +35,24 @@
   flex-direction: column;
   gap: 1.15rem;
   color: var(--text-secondary);
-  font-size: 0.98rem;
-  line-height: 1.72;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .about-bio-text p:first-of-type {
   font-size: 1.12rem;
-  font-weight: 650;
-  color: var(--text);
+  font-weight: 500;
+  color: var(--text-primary);
   line-height: 1.6;
-  border-left: 3px solid var(--brand-yellow);
+  border-left: 3px solid var(--accent);
   padding-left: 1rem;
 }
 
 /* Featured Production Focus Card */
 .current-focus-card {
-  padding: 2.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
 }
 
 .current-focus-badge {
@@ -121,10 +60,10 @@
   align-items: center;
   gap: 0.5rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--text);
+  color: var(--text-primary);
   margin-bottom: 1rem;
 }
 
@@ -132,20 +71,20 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #10B981;
+  background: var(--success);
 }
 
 .current-focus-title {
   font-family: var(--font-display);
-  font-size: 1.32rem;
-  font-weight: 800;
+  font-size: var(--card-title);
+  font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--text);
+  color: var(--text-primary);
   margin: 0 0 0.3rem;
 }
 
 .current-focus-subtitle {
-  font-size: 0.92rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-secondary);
   margin: 0 0 1rem;
@@ -154,30 +93,14 @@
 .current-focus-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.5rem;
   margin-bottom: 1rem;
-}
-
-.current-focus-tags .badge {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  background: rgba(17, 17, 20, 0.05);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  padding: 0.25rem 0.55rem;
-  border-radius: 4px;
-}
-
-[data-theme="dark"] .current-focus-tags .badge {
-  background: rgba(255, 255, 255, 0.06);
-  color: #CBD5E1;
 }
 
 .current-focus-desc {
   color: var(--text-secondary);
-  font-size: 0.93rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.7;
   margin: 0 0 1.35rem;
 }
 
@@ -185,37 +108,6 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-}
-
-.focus-demo-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 40px;
-  padding: 0.55rem 1.15rem;
-  font-size: 0.86rem;
-  font-weight: 700;
-  border-radius: var(--radius-xs);
-  background: var(--accent);
-  color: var(--text-inverse);
-  border: 1px solid var(--accent);
-  cursor: pointer;
-  transition: transform 0.2s var(--ease), background 0.2s var(--ease);
-}
-
-.focus-demo-btn:hover {
-  transform: translateY(-2px);
-  background: var(--accent-hover);
-}
-
-[data-theme="dark"] .focus-demo-btn {
-  background: #F4C430;
-  color: #111114;
-  border-color: #F4C430;
-}
-
-[data-theme="dark"] .focus-demo-btn:hover {
-  background: #E7B420;
 }
 
 /* =========================================================
@@ -229,19 +121,8 @@
 }
 
 .pillar-card {
-  padding: 1.65rem 1.75rem;
   display: flex;
   flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
-}
-
-.pillar-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
 }
 
 .pillar-header {
@@ -254,32 +135,32 @@
 .pillar-number {
   font-family: var(--mono);
   font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--brand-yellow);
+  font-weight: 500;
+  color: var(--accent);
   line-height: 1;
 }
 
 .pillar-category {
   font-family: var(--mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
 }
 
 .pillar-content h3 {
   font-family: var(--font-display);
-  font-size: 1.06rem;
-  font-weight: 750;
+  font-size: var(--card-title);
+  font-weight: 600;
   letter-spacing: -0.015em;
-  color: var(--text);
+  color: var(--text-primary);
   margin: 0 0 0.45rem;
 }
 
 .pillar-content p {
   color: var(--text-secondary);
-  font-size: 0.88rem;
-  line-height: 1.62;
+  font-size: 1rem;
+  line-height: 1.7;
   margin: 0;
 }
 
@@ -290,7 +171,7 @@
 @media (max-width: 1024px) {
   .about-hero-grid {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    gap: 1.5rem;
   }
 
   .about-pillars-row {
@@ -299,17 +180,10 @@
 }
 
 @media (max-width: 768px) {
-  .about-bio-card,
-  .current-focus-card {
-    padding: 1.75rem 1.5rem;
-  }
 
   .about-pillars-row {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
-  .pillar-card {
-    padding: 1.35rem 1.4rem;
-  }
 }

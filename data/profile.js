@@ -32,9 +32,9 @@ export const profile = {
 
   phoneHref: "tel:+918677047549",
 
-  github: "https://github.com/rituhx",
+  github: "https://github.com/riturz",
 
-  githubHandle: "rituhx",
+  githubHandle: "riturz",
 
   linkedin: "https://www.linkedin.com/in/ritu-raj09/",
 
@@ -44,15 +44,16 @@ export const profile = {
 
   instagramHandle: "riturz_",
 
-  resume: "resume.png",
+  resume: "assets/resume/Ritu_Raj_Resume.pdf",
+  resumeVersion: "B6404ECFA22FAD9C",
 
-  resumeDownload: "Ritu_Raj_Resume.png",
+  resumeDownload: "Ritu_Raj_Resume.pdf",
 
   /* MAIN HERO AVATAR */
-  photo: "assets/images/ritu-avatar.png",
+  photo: "assets/images/profile.jpeg",
 
   /* BACKUP PHOTO */
-  photoFallback: "assets/images/profile.jpeg",
+  photoFallback: "assets/images/ritu-avatar.png",
 
   siteTitle:
     "Ritu Raj | Software Engineer",
@@ -61,5 +62,5 @@ export const profile = {
     "Ritu Raj — Software Engineer focused on Full-Stack Development, Android applications, ERP systems, and real-time cloud-based solutions.",
 
   formEndpoint:
-    "https://formsubmit.co/ritu2903raj@gmail.com"
+    "https://formsubmit.co/ajax/ritu2903raj@gmail.com"
 };
